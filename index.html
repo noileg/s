@@ -1,14 +1,26 @@
 <!doctype html>
-<html lang="en">
+<html lang="ja">
   <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="robots" content="noindex">
-    <title>Redirecting…</title>
-    <!-- To change the destination, edit the URL here and in the link below. -->
-    <meta http-equiv="refresh" content="0; url=https://photos.app.goo.gl/QaY86pMNDSaSxDPK8">
+    <meta name="theme-color" content="#8c101c">
+    <title>関先生 今までありがとう</title>
+    <style>
+      html, body { margin: 0; height: 100%; background: #8c101c; overflow: hidden; }
+      video { display: block; width: 100vw; height: 100vh; height: 100dvh; object-fit: contain; }
+    </style>
   </head>
   <body>
-    <p><a href="https://photos.app.goo.gl/QaY86pMNDSaSxDPK8">Open the video / 動画を開く</a></p>
+    <!-- Phones only autoplay a video that is muted and inline. -->
+    <video src="video.mp4" autoplay muted playsinline preload="auto"></video>
+    <script>
+      const video = document.querySelector("video");
+      // Low-power mode can block autoplay: start on the first touch instead. A tap after the end replays it.
+      const start = () => { if (video.paused) video.play().catch(() => {}); };
+      start();
+      document.addEventListener("click", start);
+      document.addEventListener("touchend", start);
+    </script>
   </body>
 </html>
